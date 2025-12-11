@@ -1,128 +1,155 @@
-# Desafio de Estágio Frontend - IUPI
+# 💰 Controle de Despesas - IUPI Frontend
 
-Olá, candidato! Este desafio foi criado para avaliarmos seus conhecimentos fundamentais em HTML, CSS moderno e JavaScript puro.
+Uma aplicação web moderna para controle de finanças pessoais, desenvolvida como parte do desafio IUPI.
 
-**Atenção:** O uso de frameworks (Vue, React, Angular) ou bibliotecas (jQuery, Bootstrap) **não é permitido**. Queremos ver seu conhecimento dos fundamentos da web.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 
-## 🎯 O Desafio
+## 📋 Funcionalidades Implementadas
 
-Você deve construir uma página de "Controle de Despesas". A página terá um formulário para adicionar transações e uma lista que exibe as transações existentes.
+### Requisitos Funcionais ✅
+- ✅ **Renderização e Formatação** - Lê dados do mock e renderiza a lista
+- ✅ **Formatação de moeda** - Valores em formato brasileiro (R$ 1.500,00)
+- ✅ **Formatação de data** - Datas no formato DD/MM/YYYY
+- ✅ **Indicação visual de tipo** - Borda verde para entradas, vermelha para saídas
+- ✅ **Formulário com validação** - Campos obrigatórios e valor positivo
+- ✅ **Mensagens de erro** - Feedback claro para campos inválidos
+- ✅ **Filtro por descrição** - Busca em tempo real
+- ✅ **Ordenação** - Por data ou valor (crescente/decrescente)
+- ✅ **Tema Light/Dark** - Alternância com variáveis CSS
 
-Você receberá um arquivo de mock (`/mock/transactions.js`) com dados iniciais.
+### Requisitos Bônus ⭐
+- ✅ **Saldo Total** - Exibe entradas, saídas e saldo
+- ✅ **Botão Excluir** - Remove transações da lista
+- ✅ **Persistência** - localStorage para tema e transações
 
-### Layout (Responsividade é Chave)
+### Qualidade de Código 💎
+- ✅ **Nomenclatura** - camelCase, UPPER_SNAKE_CASE e kebab-case
+- ✅ **Documentação JSDoc** - Funções documentadas
+- ✅ **Comentários explicativos** - Lógica complexa comentada
+- ✅ **Arquitetura modular** - Código organizado em módulos
 
-* **Desktop (telas > 768px):** Layout em **duas colunas** (formulário de um lado, lista do outro).
-* **Mobile (telas < 768px):** Layout em **coluna única** (formulário em cima, lista embaixo).
+## 🚀 Como Executar
+
+### Opção 1: Abrir diretamente
+Basta abrir o arquivo `index.html` em um navegador moderno.
+
+### Opção 2: Usar um servidor local
+```bash
+# Com Python
+python -m http.server 5500
+
+# Com Node.js (npx)
+npx serve .
+
+# Com Live Server (VS Code)
+# Instale a extensão "Live Server" e clique em "Go Live"
+```
+
+Acesse `http://localhost:5500` no navegador.
+
+## 📁 Estrutura do Projeto
+
+```
+iupi-front/
+├── index.html              # Página principal
+├── README.md               # Documentação
+│
+├── styles/                 # Estilos CSS modularizados
+│   ├── main.css            # Arquivo principal (imports)
+│   ├── variables.css       # Variáveis CSS e temas
+│   ├── base.css            # Reset e estilos base
+│   ├── layout.css          # Layout e containers
+│   ├── responsive.css      # Media queries
+│   └── components/         # Componentes de UI
+│       ├── header.css      # Header e tema switcher
+│       ├── balance.css     # Cards de saldo
+│       ├── form.css        # Formulário de transação
+│       ├── transaction-list.css  # Lista de transações
+│       └── footer.css      # Footer
+│
+├── js/                     # JavaScript modularizado
+│   ├── main.js             # Ponto de entrada
+│   ├── state.js            # Estado global
+│   ├── dom.js              # Seletores do DOM
+│   ├── events.js           # Event listeners
+│   ├── components/         # Componentes de UI
+│   │   ├── theme.js        # Tema light/dark
+│   │   └── transactionList.js  # Lista de transações
+│   ├── services/           # Lógica de negócios
+│   │   ├── balance.js      # Cálculos de saldo
+│   │   ├── filters.js      # Filtro e ordenação
+│   │   ├── transactions.js # CRUD de transações
+│   │   └── validation.js   # Validação do formulário
+│   └── utils/              # Utilitários
+│       ├── formatters.js   # Formatação (moeda, data)
+│       └── storage.js      # localStorage
+│
+└── mock/                   # Dados de exemplo
+    └── transactions.js     # Mock de transações
+```
+
+## 🎨 Arquitetura
+
+O projeto segue uma arquitetura modular com separação de responsabilidades:
+
+| Camada | Responsabilidade |
+|--------|------------------|
+| **State** | Gerenciamento centralizado do estado da aplicação |
+| **DOM** | Seletores de elementos HTML isolados |
+| **Components** | Componentes de interface reutilizáveis |
+| **Services** | Lógica de negócios (CRUD, validação, cálculos) |
+| **Utils** | Funções utilitárias puras |
+| **Events** | Configuração de event listeners |
+
+## 🎯 Tecnologias
+
+- **HTML5** - Estrutura semântica
+- **CSS3** - Variáveis CSS, Flexbox, Grid, Media Queries
+- **JavaScript ES6+** - Modules, Arrow Functions, Destructuring
+- **LocalStorage** - Persistência de dados no navegador
+
+## 📱 Responsividade
+
+A aplicação é totalmente responsiva:
+
+| Breakpoint | Layout |
+|------------|--------|
+| **Desktop** (> 992px) | Duas colunas |
+| **Tablet** (768px - 992px) | Layout adaptado |
+| **Mobile** (< 768px) | Coluna única |
+
+## 🌙 Temas
+
+Suporte a tema claro e escuro com:
+- Variáveis CSS para fácil customização
+- Persistência da preferência do usuário
+- Transições suaves entre temas
+
+## 📝 Decisões de Implementação
+
+### Por que modularização?
+- **Manutenibilidade** - Código mais fácil de encontrar e modificar
+- **Reutilização** - Componentes podem ser usados em outros projetos
+- **Testabilidade** - Funções isoladas são mais fáceis de testar
+- **Escalabilidade** - Adicionar novas features sem bagunçar o código
+
+### Por que CSS em arquivos separados?
+- **Organização** - Cada componente tem seu próprio arquivo
+- **Performance** - Browser pode cachear arquivos individuais
+- **Colaboração** - Múltiplos desenvolvedores podem trabalhar sem conflitos
 
 ---
 
-## ✅ Requisitos Funcionais
+## 📚 Materiais de Referência
 
-### 1. Renderização e Formatação
-* Ao carregar, o JavaScript deve ler os dados do `/mock/transactions.js` e renderizar a lista.
-* Para cada transação no mock, um item deve ser renderizado na lista.
-
-Os dados do mock devem ser formatados para exibição:
-* **Valor (`amount`):** Deve ser formatado como moeda brasileira (ex: `R$ 1.500,00` ou `-R$ 250,50`).
-* **Data (`date`):** Deve ser formatada de `YYYY-MM-DD` para `DD/MM/YYYY`.
-* **Tipo (`type`):** A lista deve indicar visualmente se a transação é `income` (entrada) ou `expense` (saída). (Ex: uma borda verde para entrada, vermelha para saída).
-  
-### 2. Formulário e Validação
-* O formulário deve conter campos para "Descrição", "Valor", "Tipo" (Entrada/Saída) e "Data".
-* Ao submeter, a página **não deve** recarregar.
-* **Validação (Obrigatório):**
-    * Nenhum campo pode estar vazio.
-    * O valor não pode ser zero ou negativo.
-    * Mensagens de erro claras devem aparecer abaixo dos campos inválidos.
-
-### 3. Filtro e Ordenação
-* **Filtro por Descrição:** Um campo de texto (`<input type="search">`) que filtra pelo campo de descrição em tempo real.
-* **Ordenação:** Um `<select>` que permite ordenar a lista por:
-    * Data (Mais Recentes / Antigas)
-    * Valor (Maior / Menor)
-
-### 4. Tema (Light/Dark)
-* Adicione um botão "switch" que alterna o tema da página entre **Light Mode** e **Dark Mode**.
-* Você **deve** usar **Variáveis CSS** (CSS Custom Properties).
+- [MDN - Variáveis CSS](https://developer.mozilla.org/pt-BR/docs/Web/CSS/Using_CSS_custom_properties)
+- [MDN - Array.sort()](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
+- [MDN - Array.filter()](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)
+- [MDN - Intl.NumberFormat](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)
+- [MDN - localStorage](https://developer.mozilla.org/pt-BR/docs/Web/API/Window/localStorage)
 
 ---
 
-## 💎 Requisitos de Qualidade de Código
-
-Este desafio também avalia *como* você escreve e organiza seu código. Um código limpo é tão importante quanto um código que funciona.
-
-### 1. Padrões de Nomenclatura (Padrão de Variáveis)
-Siga as convenções da comunidade para manter o código legível:
-
-* **JavaScript:**
-    * `camelCase` para variáveis e funções (ex: `let myTransaction`, `function renderList()`).
-    * `UPPER_SNAKE_CASE` para constantes *globais*, especialmente seletores do DOM (ex: `const LIST_ELEMENT = ...`).
-* **CSS:**
-    * `kebab-case` para classes e IDs (ex: `.transaction-list`, `#theme-switcher`).
-
-### 2. Documentação de Código (Comentários)
-Queremos ver como você explica seu próprio código.
-
-* **JSDoc para Funções:** Use o formato JSDoc para documentar suas funções principais (como as de formatação, renderização e ordenação).
-* **Exemplo:**
-    ```javascript
-    /**
-     * Formata uma string de data (YYYY-MM-DD) para o padrão brasileiro (DD/MM/YYYY).
-     * @param {string} dateString - A data no formato ISO.
-     * @returns {string} A data formatada.
-     */
-    function formatDate(dateString) {
-        // ...
-    }
-    ```
-* **Comentários de Lógica:** Se você escrever um bloco de código complexo, adicione um comentário simples (`// ...`) explicando *o porquê* da sua decisão.
-
----
-
-## ⭐ Requisitos Bônus (Opcional)
-* **Saldo Total:** Calcular e exibir o "Saldo Total" (Entradas - Saídas).
-* **Botão Excluir:** Adicionar um "X" em cada item da lista para removê-lo.
-* **Persistência:** Usar `localStorage` para salvar o tema e as transações.
-
----
-
-## 📚 Materiais de Aprendizado
-* **Introdução ao HTML**
-    * [MDN - Introdução ao HTML](https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Structuring_content)
-* **Intrudução ao CSS**
-    * [MDN - Introdução ao CSS](https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Styling_basics)
-* **Instrodução ao JavaScript**
-    * [MDN - JavaScript](https://developer.mozilla.org/pt-BR/docs/conflicting/Learn_web_development/Core/Scripting_785964b4c0711553d2bf3130baef052c6d78a03b4ce249eeb9d1ce2be1e3c308)  
-* **Playlists do Youtube**
-    * [Curso de HTML Completo](https://youtube.com/playlist?list=PL2Fdisxwzt_cajoGVWTx44wM6Ht09QJ3A&si=82wxtbyk9T_f4uHU)
-    * [Curso de CSS Completo](https://youtube.com/playlist?list=PL2Fdisxwzt_fqPM6MOwi2zXsbfV1j11kc&si=ku6ZczRpNYLaEx2E)
-    * [Curso de JavaScript Completo](https://youtube.com/playlist?list=PL2Fdisxwzt_eMWior34VtbfX8xsCF7qMd&si=K4DSDoqJjG9ISuB0)
-* **Aprenda muito rápido**
-    * [HTML em 5 minutos](https://www.youtube.com/watch?v=Bi56rN6gmbA)
-    * [CSS em 15 minutos](https://youtu.be/BKATrAAWrRo?si=rDaepDumIeHHhATw)
-    * [JavaScript em 10 minutos](https://youtu.be/eVzW7ePg_hQ?si=AjY2fJ5CJwwaUJGh)
-* **Tema (Light/Dark):**
-    * [MDN - Usando Variáveis CSS (Custom Properties)](https://developer.mozilla.org/pt-BR/docs/Web/CSS/Using_CSS_custom_properties)
-* **Ordenação (JS):**
-    * [MDN - Array.prototype.sort()](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
-* **Filtro (JS):**
-    * [MDN - Array.prototype.filter()](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)
-* **Documentação (JS):**
-    * [JSDoc - Primeiros Passos (em inglês)](https://jsdoc.app/about-getting-started.html) (O básico de `@param` e `@returns` é o suficiente).
-* **Formatação (JS):**
-    * [MDN - Intl.NumberFormat (Formatar Moeda)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)
-    * [MDN - Date.toLocaleDateString (Formatar Data)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleDateString)
-* **Validação (HTML/JS):**
-    * [MDN - Validação de Formulário Cliente-Side](https://developer.mozilla.org/pt-BR/docs/Learn/Forms/Form_validation)
-* **Persistência (Bônus):**
-    * [MDN - Window.localStorage](https://developer.mozilla.org/pt-BR/docs/Web/API/Window/localStorage)
-
-## 🚚 Como Entregar
-1.  Faça um **Fork** deste repositório.
-2.  Crie uma nova branch no seu fork (ex: `meu-nome-desafio`).
-3.  Faça seus commits.
-4.  Ao finalizar, abra um **Pull Request (PR)** do seu fork de volta para este repositório original.
-5.  No corpo do PR, deixe comentários sobre suas decisões, dificuldades e o que você mais gostou.
-
-Boa sorte!
+Desenvolvido com ❤️ por **Matheus Souza Ribeiro**

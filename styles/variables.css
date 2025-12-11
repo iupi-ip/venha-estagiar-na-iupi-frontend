@@ -1,0 +1,60 @@
+/* ============================================
+   VARIÁVEIS CSS - TEMA LIGHT (Padrão)
+   ============================================ */
+:root {
+    /* Cores principais */
+    --color-background: #f4f7fa;
+    --color-surface: #ffffff;
+    --color-text-primary: #1a1a2e;
+    --color-text-secondary: #4a4a68;
+    --color-border: #e0e0e0;
+    
+    /* Cores de destaque */
+    --color-primary: #6c63ff;
+    --color-primary-hover: #5a52d9;
+    --color-income: #10b981;
+    --color-income-light: rgba(16, 185, 129, 0.1);
+    --color-expense: #ef4444;
+    --color-expense-light: rgba(239, 68, 68, 0.1);
+    
+    /* Header */
+    --color-header-bg: #1a1a2e;
+    --color-header-text: #ffffff;
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    
+    /* Espaçamentos */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    
+    /* Bordas */
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    
+    /* Transições */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* ============================================
+   VARIÁVEIS CSS - TEMA DARK
+   ============================================ */
+[data-theme="dark"] {
+    --color-background: #0f0f1a;
+    --color-surface: #1a1a2e;
+    --color-text-primary: #f4f4f4;
+    --color-text-secondary: #a0a0b8;
+    --color-border: #2d2d44;
+    
+    --color-header-bg: #16162b;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
+}

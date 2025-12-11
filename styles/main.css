@@ -1,0 +1,23 @@
+/* ============================================
+   ARQUIVO PRINCIPAL DE ESTILOS
+   Importa todos os módulos CSS
+   ============================================ */
+
+/* Variáveis e temas */
+@import './variables.css';
+
+/* Reset e estilos base */
+@import './base.css';
+
+/* Layout */
+@import './layout.css';
+
+/* Componentes */
+@import './components/header.css';
+@import './components/balance.css';
+@import './components/form.css';
+@import './components/transaction-list.css';
+@import './components/footer.css';
+
+/* Responsividade */
+@import './responsive.css';

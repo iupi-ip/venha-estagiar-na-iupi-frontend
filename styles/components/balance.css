@@ -1,0 +1,47 @@
+/* ============================================
+   SEÇÃO DE SALDO / RESUMO
+   ============================================ */
+.balance-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.balance-card {
+    background-color: var(--color-surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transition: background-color var(--transition-normal), transform var(--transition-fast);
+}
+
+.balance-card:hover {
+    transform: translateY(-2px);
+}
+
+.balance-card h3 {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.balance-card p {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.balance-total p {
+    color: var(--color-primary);
+}
+
+.balance-income p {
+    color: var(--color-income);
+}
+
+.balance-expense p {
+    color: var(--color-expense);
+}

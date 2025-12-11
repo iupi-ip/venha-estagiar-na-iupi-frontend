@@ -1,0 +1,17 @@
+/* ============================================
+   CONTAINER PRINCIPAL
+   ============================================ */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+}
+
+/* ============================================
+   WRAPPER DO CONTEÚDO (DUAS COLUNAS - DESKTOP)
+   ============================================ */
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-xl);
+}
