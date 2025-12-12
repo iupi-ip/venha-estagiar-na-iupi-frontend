@@ -1,13 +1,314 @@
+/**************************************/
+/* ROOT E VARIÁVEIS CSS (TEMAS)    */
+/**************************************/
+
+:root {
+    --background-color: #f4f7f6;
+    --primary-color: #333;
+    --text-color: #333;
+    --card-background: #fff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-color-plus: #2ecc71;
+    --border-color-minus: #e74c3c;
+    --input-border: #ccc;
+}
+
+body[data-theme="dark"] {
+    --background-color: #1a1a2e;
+    --text-color: #f0f0f0;
+    --card-background: #2c2c44;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --border-color-plus: #4ae88c;
+    --border-color-minus: #ff726f;
+    --input-border: #444;
+}
+
+/**************************************/
+/* (ESTILOS GLOBAIS E HEADER) */
+/**************************************/
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
     margin: 0;
     padding: 0;
 }
 
 header {
-    background-color: #333;
+    background-color: var(--primary-color);
     color: white;
     padding: 1rem;
     text-align: center;
+}
+
+/**************************************/
+/* LAYOUT E SEÇÕES GERAIS          */
+/**************************************/
+
+.main-content {
+    width: 90%;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    width: 90%;
+    max-width: 450px;
+    margin: 20px auto;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.screen-hidden {
+    display: none;
+}
+
+#main-app.screen {
+    padding-bottom: 50px;
+}
+
+.columns-wrapper {
+    display: block; 
+}
+
+/* Agrupamento de elementos que usam o estilo de 'cartão' */
+.summary, .new-transaction, .history-column, .transactions-list, .transactions li {
+    background: var(--card-background);
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.new-transaction, .history-column {
+    margin-bottom: 30px;
+    padding: 20px;
+}
+
+.summary-balance {
+    padding: 20px;
+}
+
+/**************************************/
+/* ESTILOS DA TELA DE LOGIN       */
+/**************************************/
+
+#login-screen {
+    text-align: center;
+}
+
+.login-container {
+    background: var(--card-background);
+    box-shadow: 0 4px 8px var(--shadow-color);
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 350px;
+    margin: 50px auto;
+}
+
+.login-container h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+#login-form .form-field {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+#login-form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#login-form .btn {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+#login-form .btn:hover {
+    background-color: #555;
+}
+
+#login-error {
+    color: var(--border-color-minus);
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+
+/**************************************/
+/* COMPONENTES E INPUTS            */
+/**************************************/
+
+/* --- Saldo --- */
+
+#balance {
+    font-size: 1em;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.positive-balance {
+    color: var(--border-color-plus); 
+}
+
+.negative-balance {
+    color: var(--border-color-minus); 
+}
+
+/* --- Controles e Formulário --- */
+
+.list-controls-group {
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    margin-bottom: 20px;
+}
+
+.transaction-form input {
+    border: 1px solid var(--input-border);
+}
+
+/* --- Lista de Transações (UL e LI) --- */
+
+.transactions {
+    padding-left: 0;
+}
+
+.transactions li {
+    list-style: none;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    border-right: 5px solid; 
+    position: relative;
+    padding-right: 40px;
+}
+
+/* 💡 CONSOLIDAÇÃO DE BORDAS */
+.transactions li.plus {
+    border-right-color: var(--border-color-plus); 
+}
+
+.transactions li.minus {
+    border-right-color: var(--border-color-minus); 
+}
+
+/* --- Botão Excluir e Valor --- */
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.amount-display {
+    margin-left: 0%;
+    min-width: fit-content;
+}
+
+.delete-btn {
+    cursor: pointer;
+    background-color: var(--border-color-minus);
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    font-size: 0.8em;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-left: 0px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+}
+
+/* --- Utilidades --- */
+
+.error-message {
+    color: #e74c3c;
+    font-size: 0.8em;
+    margin-top: 5px;
+    display: block;
+    min-height: 1.2em;
+}
+
+/**************************************/
+/* 5. MEDIA QUERIES E RESPONSIVIDADE  */
+/**************************************/
+
+@media (min-width: 768px) {
+    
+    .main-content {
+        max-width: 1000px;
+    }
+
+    .screen {
+        max-width: 1000px;
+    }
+    
+    .columns-wrapper {
+        display: flex; 
+        gap: 30px; 
+        align-items: flex-start;
+    }
+
+    .new-transaction {
+        flex: 0 0 35%;
+        max-width: 350px;
+    }
+    
+    .transactions-column { 
+        flex: 1;
+        width: 100%;
+    }
+    
+    .list-controls-group {
+        flex-direction: row; 
+        justify-content: space-between;
+    }
+    
+    .list-control {
+        min-width: 200px;
+    }
+}
+
+/**************************************/
+/* 6. ESTILOS DO SWITCH (THEME)       */
+/**************************************/
+
+.theme-switcher {
+    display: inline-block;
+    height: 34px;
+    position: relative;
+    width: 60px;
+    margin-right: 10px;
+}
+
+.theme-switcher input {
+    height: 0;
+    opacity: 0;
+    width: 0;
 }
